@@ -210,13 +210,7 @@
                             <button onclick="switchTab('listen')" class="bg-dark-700 hover:bg-dark-600 text-accent-400 font-bold py-3.5 px-8 rounded-full shadow-lg transition transform hover:scale-105 border border-accent-400/50">
                                 <i class="fa-solid fa-headphones-simple ml-2"></i> مكتبة الصوتيات الشاملة
                             </button>
-                            <a href="https://github.com/elkhedawi/Jannat-Al-Tilawah/releases/download/v1.2/Jannat-Al-Tilawah-1.2.apk" download class="bg-gradient-to-l from-emerald-500 to-accent-500 hover:from-emerald-600 hover:to-accent-600 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transition transform hover:scale-105 flex items-center">
-                                <i class="fa-brands fa-android ml-2"></i> حمّل تطبيق الموبايل
-                            </a>
                         </div>
-                        <p class="text-gray-400 text-xs mt-5">
-                            <i class="fa-solid fa-circle-down ml-1 text-accent-400"></i> تطبيق أندرويد · الإصدار 1.2 · يعمل على أندرويد 7.0 فأحدث
-                        </p>
                     </div>
                 </div>
 
@@ -267,11 +261,6 @@
                                 <input type="text" id="search-surah" placeholder="ابحث عن سورة..." class="w-full px-4 py-3 pr-10 rounded-xl bg-dark-700 border border-gray-600 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 text-white placeholder-gray-400 shadow-sm text-sm">
                                 <i class="fa-solid fa-search absolute right-4 top-4 text-gray-400"></i>
                             </div>
-                            <div class="flex gap-2 mt-3">
-                                <button data-filter="all" onclick="setSurahFilter('all')" class="surah-filter-btn flex-1 font-bold py-1.5 rounded-full text-xs transition-all bg-accent-500 text-white shadow-md">الكل</button>
-                                <button data-filter="Meccan" onclick="setSurahFilter('Meccan')" class="surah-filter-btn flex-1 font-bold py-1.5 rounded-full text-xs transition-all bg-dark-700 text-gray-300 hover:text-white border border-gray-700">مكية</button>
-                                <button data-filter="Medinan" onclick="setSurahFilter('Medinan')" class="surah-filter-btn flex-1 font-bold py-1.5 rounded-full text-xs transition-all bg-dark-700 text-gray-300 hover:text-white border border-gray-700">مدنية</button>
-                            </div>
                         </div>
                         <div id="surah-list-container" class="overflow-y-auto flex-grow p-3 space-y-2 custom-scrollbar">
                             <div class="loader" id="surah-list-loader"></div>
@@ -290,14 +279,6 @@
                                 <p id="current-surah-info" class="text-xs font-semibold text-gray-300 bg-dark-800 inline-block px-4 py-1.5 rounded-full border border-gray-700 shadow-inner"></p>
                             </div>
                             <div class="w-[90px] hidden sm:block lg:hidden"></div>
-                            <div class="flex items-center gap-2">
-                                <button id="prev-surah-btn" onclick="navigateSurah(-1)" title="السورة السابقة" class="bg-dark-700 text-accent-400 hover:bg-dark-600 border border-accent-400/30 font-bold py-2 px-4 rounded-xl shadow-sm transition flex items-center text-sm whitespace-nowrap">
-                                    <i class="fa-solid fa-chevron-right ml-1"></i> السابقة
-                                </button>
-                                <button id="next-surah-btn" onclick="navigateSurah(1)" title="السورة التالية" class="bg-dark-700 text-accent-400 hover:bg-dark-600 border border-accent-400/30 font-bold py-2 px-4 rounded-xl shadow-sm transition flex items-center text-sm whitespace-nowrap">
-                                    التالية <i class="fa-solid fa-chevron-left mr-1"></i>
-                                </button>
-                            </div>
                         </div>
                         
                         <div class="p-6 lg:p-10 flex-grow overflow-y-auto custom-scrollbar" id="quran-text-container">
@@ -494,7 +475,8 @@
         <div class="max-w-7xl mx-auto px-4">
             <h3 class="text-white font-amiri text-xl mb-2 text-accent-400">جنة التلاوة | النسخة الرقمية</h3>
             <p class="text-sm"> صدقة جارية لي ولكم ولجميع أموات المسلمين </p>
-            <p class="text-xs mt-3 text-gray-500">تصميم وتطوير <span class="text-accent-400 font-bold">البشمهندس/ سيف احمد التهامي</span></p>
+            <p class="text-xs mt-4 text-gray-400">تصميم المهندس/ سيف احمد التهامي</p>
+            <p class="text-xs mt-1"><a href="tel:01040397112" dir="ltr" class="text-accent-400 font-bold hover:underline"><i class="fa-solid fa-phone"></i> 01040397112</a></p>
         </div>
     </footer>
 
@@ -664,42 +646,18 @@
                         <span class="w-10 h-10 rounded-full bg-dark-700 text-accent-400 flex items-center justify-center text-sm font-bold mr-2 ml-3 border border-gray-600 group-hover:bg-accent-500 group-hover:text-white transition shadow-sm">${surah.number}</span>
                         <span class="font-bold text-gray-200 group-hover:text-accent-400 transition text-lg">${surah.name}</span>
                     </div>
-                    <span class="text-xs font-bold text-accent-400 bg-dark-700 px-3 py-1.5 rounded-full shadow-inner">${surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'} • ${toArabicDigits(surah.numberOfAyahs)} آية</span>
+                    <span class="text-xs font-bold text-accent-400 bg-dark-700 px-3 py-1.5 rounded-full shadow-inner">${surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'}</span>
                 `;
                 container.appendChild(btn);
             });
         }
 
-        let currentSurahFilter = 'all';
-        function setSurahFilter(filter) {
-            currentSurahFilter = filter;
-            document.querySelectorAll('.surah-filter-btn').forEach(b => {
-                const active = b.dataset.filter === filter;
-                b.className = 'surah-filter-btn flex-1 font-bold py-1.5 rounded-full text-xs transition-all ' + (active ? 'bg-accent-500 text-white shadow-md' : 'bg-dark-700 text-gray-300 hover:text-white border border-gray-700');
-            });
-            applySurahFilters();
-        }
-        function applySurahFilters() {
-            const term = normalizeArabic(document.getElementById('search-surah').value || '');
-            renderSurahList(surahsData.filter(s =>
-                (currentSurahFilter === 'all' || s.revelationType === currentSurahFilter) &&
-                normalizeArabic(s.name).includes(term)
-            ));
-        }
-
-        document.getElementById('search-surah').addEventListener('input', applySurahFilters);
-
-        let currentSurahId = null;
-        function navigateSurah(delta) {
-            if (!surahsData.length || currentSurahId === null) return;
-            const s = surahsData.find(x => x.number === currentSurahId + delta);
-            if (s) loadSurahText(s.number, s.name, s.revelationType, s.numberOfAyahs);
-        }
+        document.getElementById('search-surah').addEventListener('input', e => {
+            const term = normalizeArabic(e.target.value);
+            renderSurahList(surahsData.filter(s => normalizeArabic(s.name).includes(term)));
+        });
 
         async function loadSurahText(id, name, type, ayahsCount) {
-            currentSurahId = id;
-            document.getElementById('prev-surah-btn').style.visibility = id <= 1 ? 'hidden' : 'visible';
-            document.getElementById('next-surah-btn').style.visibility = id >= 114 ? 'hidden' : 'visible';
             document.getElementById('read-layout').className = 'flex flex-col lg:flex-row gap-6 view-reading';
             document.getElementById('read-placeholder').classList.add('hide');
             document.getElementById('quran-content').innerHTML = '';
@@ -750,53 +708,28 @@
             }
         }
 
-        function pickDefaultMoshafIndex(versions) {
-            let idx = versions.findIndex(m => m.name && m.name.includes('حفص') && m.name.includes('مرتل'));
-            if (idx === -1) idx = versions.findIndex(m => m.name && m.name.includes('حفص'));
-            return idx === -1 ? 0 : idx;
-        }
-
         function renderRecitersList(reciters) {
             const grid = document.getElementById('reciters-grid');
             grid.innerHTML = '';
-            const pinnedIds = [112, 118]; // المنشاوي ثم الحصري في المقدمة
-            const sorted = [...reciters].sort((a, b) => {
-                const pa = pinnedIds.indexOf(a.id), pb = pinnedIds.indexOf(b.id);
-                return (pa === -1 ? 999 : pa) - (pb === -1 ? 999 : pb);
-            });
-
-            sorted.forEach(reciter => {
-                const versions = reciter.moshaf && reciter.moshaf.length > 0 ? reciter.moshaf : null;
-                let selectedIdx = versions ? pickDefaultMoshafIndex(versions) : -1;
+            
+            reciters.forEach(reciter => {
+                const moshaf = reciter.moshaf && reciter.moshaf.length > 0 ? reciter.moshaf[0] : null;
                 const card = document.createElement('div');
                 card.className = 'glass-card p-6 hover:shadow-lg hover:border-accent-400 transition-all duration-300 group cursor-pointer text-center relative overflow-hidden flex flex-col justify-between h-full bg-dark-800/20';
-                const versionsSelect = versions && versions.length > 1 ? `
-                    <select class="riwaya-select w-full bg-dark-800 text-gray-300 text-[10px] sm:text-xs py-2 px-2 rounded-xl border border-accent-400/30 mb-4 focus:outline-none focus:border-accent-500 cursor-pointer">
-                        ${versions.map((m, i) => `<option value="${i}" ${i === selectedIdx ? 'selected' : ''}>${m.name}</option>`).join('')}
-                    </select>`
-                    : `<p class="text-[10px] sm:text-xs text-gray-400 mb-4 bg-dark-800 inline-block px-3 py-1 rounded-full border border-gray-700">${versions ? versions[selectedIdx].name : 'تلاوة'}</p>`;
                 card.innerHTML = `
                     <div>
                         <div class="w-16 h-16 mx-auto bg-dark-800 text-accent-400 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-white transition-transform">
                             <i class="fa-solid fa-microphone"></i>
                         </div>
                         <h3 class="font-bold text-gray-200 mb-2 line-clamp-2 leading-snug">${reciter.name}</h3>
-                        ${versionsSelect}
+                        <p class="text-[10px] sm:text-xs text-gray-400 mb-4 bg-dark-800 inline-block px-3 py-1 rounded-full border border-gray-700">${moshaf ? moshaf.name : 'تلاوة'}</p>
                     </div>
                     <button class="bg-dark-800 text-accent-400 w-full py-2.5 rounded-xl text-xs font-bold group-hover:bg-accent-500 group-hover:text-white transition mt-auto shadow-sm border border-accent-400/30">
                         <i class="fa-solid fa-folder-open ml-1.5"></i> فتح البلاي ليست
                     </button>
                 `;
-                const select = card.querySelector('.riwaya-select');
-                if (select) {
-                    select.addEventListener('click', e => e.stopPropagation());
-                    select.addEventListener('change', e => {
-                        selectedIdx = Number(e.target.value);
-                        e.stopPropagation();
-                    });
-                }
                 card.onclick = () => {
-                    if(versions) openReciterPlaylist(reciter, versions[selectedIdx]);
+                    if(moshaf) openReciterPlaylist(reciter, moshaf);
                     else showMessage("عذراً، التلاوات غير متوفرة حالياً لهذا القارئ.");
                 };
                 grid.appendChild(card);
